@@ -1,0 +1,42 @@
+{
+  "note": "Invented sample site for offline runs. It is not a real deployment.",
+  "inventory": {
+    "portal": {"name": "Sample Enterprise Portal", "version": "11.4", "url": "https://gis.example.org/portal"},
+    "machines": [
+      {"name": "srv-01", "roles": ["hosting", "standby"]},
+      {"name": "srv-02", "roles": ["hosting"]},
+      {"name": "srv-03", "roles": ["hosting"]}
+    ],
+    "data_stores": [
+      {"type": "relational", "name": "hosted-relational", "state": "healthy"},
+      {"type": "tile", "name": "tile-cache", "state": "healthy"}
+    ],
+    "web_adaptors": ["portal", "server"],
+    "federated": true,
+    "users": {"total": 412, "admins": 3, "inactive": 9},
+    "groups": [
+      {"name": "Field Editors", "members": 14},
+      {"name": "Archive Review", "members": 0}
+    ]
+  },
+  "services": [
+    {"name": "Parcels", "folder": "Public", "type": "MapServer", "state": "STARTED",
+     "instances": {"started": 2, "total": 2}, "last_error": ""},
+    {"name": "Hydrants", "folder": "Utilities", "type": "FeatureServer", "state": "STARTED",
+     "instances": {"started": 1, "total": 2}, "last_error": ""},
+    {"name": "FloodZones", "folder": "Hazards", "type": "ImageServer", "state": "STOPPED",
+     "instances": {"started": 0, "total": 2}, "last_error": "tile source not reachable"},
+    {"name": "RoadsHosted", "folder": "", "type": "FeatureServer", "state": "STARTED",
+     "instances": {"started": 2, "total": 2}, "last_error": ""}
+  ],
+  "items": [
+    {"id": "i-101", "title": "City Parcels", "type": "Web Map", "owner": "planner01", "owner_active": true,
+     "access": "org", "groups": [{"name": "Field Editors", "members": 14}]},
+    {"id": "i-102", "title": "Old Survey Points", "type": "Feature Layer", "owner": "contractor7",
+     "owner_active": false, "access": "public", "groups": []},
+    {"id": "i-103", "title": "Archive Index", "type": "Web Map", "owner": "archivist",
+     "owner_active": true, "access": "org", "groups": [{"name": "Archive Review", "members": 0}]},
+    {"id": "i-104", "title": "Public Transit Stops", "type": "Feature Layer", "owner": "planner01",
+     "owner_active": true, "access": "public", "groups": []}
+  ]
+}
